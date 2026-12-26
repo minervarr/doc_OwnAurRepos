@@ -2,11 +2,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \begin{document}
-\section*{aur-packages: repository structure}
-Every project has three repositories: source (code and license only), tests and documentation.
+\section*{AurPackages: repository structure}
 \begin{itemize}
-\item \texttt{src_AurPackages}: main source (portable code and the default Linux build);
-\item \texttt{test_AurPackages}: tests, examples, prototypes and demonstration applications (not products);
-\item \texttt{doc_AurPackages}: documentation.
+\item \texttt{src\_AurPackages}: only \texttt{LICENSE} and \texttt{ESSENCE.tex}; this project has no essential code (packaging is per platform);
+\item \texttt{test\_AurPackages}: \texttt{recipes/} (the PKGBUILD folders \texttt{badged-bin} and \texttt{shader-slang-git-nerio-original}) and the offline checks;
+\item \texttt{doc\_AurPackages}: documentation.
 \end{itemize}
+\section*{Recipe: publishing a package}
+Copy a folder of \texttt{test\_AurPackages/recipes/} into an AUR git checkout, run \texttt{makepkg --printsrcinfo > .SRCINFO}, commit and push to the AUR. Recipe notes: \texttt{badged-bin} packages the upstream project jfernandez/badged (MIT); \texttt{shader-slang-git-nerio-original} is a copy of a third-party AUR recipe whose header names another maintainer.
 \end{document}
